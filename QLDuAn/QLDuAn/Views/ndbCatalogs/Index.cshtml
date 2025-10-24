@@ -1,0 +1,59 @@
+﻿@model IEnumerable<ndb_231230716_de02.Models.ndbCatalog>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NdbCateName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NdbCatePrice)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NdbCateQty)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NdbPicture)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NdbCateActive)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.NdbCateName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NdbCatePrice)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NdbCateQty)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NdbPicture)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NdbCateActive)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.NdbId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.NdbId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.NdbId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
